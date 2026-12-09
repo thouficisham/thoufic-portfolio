@@ -1,4 +1,5 @@
 import { ABOUT } from '../data/portfolio';
+import Card from './Card';
 import Reveal from './Reveal';
 import Section from './Section';
 
@@ -18,11 +19,11 @@ export default function About() {
         </h2>
       </Reveal>
 
-      <Reveal className="bg-card border border-line rounded-[20px] p-[30px] transition-colors hover:border-[rgba(139,124,255,0.5)]">
+      <Card>
         <p className="text-[clamp(16px,1.4vw,18px)] text-muted leading-[1.75]">
           {ABOUT.paragraph}
         </p>
-      </Reveal>
+      </Card>
     </Section>
   );
 }

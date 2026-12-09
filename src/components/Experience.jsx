@@ -1,6 +1,17 @@
 import { EXPERIENCE } from '../data/portfolio';
+import Card from './Card';
 import Reveal from './Reveal';
 import Section from './Section';
+
+const TIMELINE_DOT = (
+  <span
+    aria-hidden="true"
+    className="absolute left-[-30px] top-[34px] w-[12px] h-[12px] rounded-full bg-accent2"
+    style={{
+      boxShadow: '0 0 0 4px var(--bg), 0 0 18px var(--accent2)',
+    }}
+  />
+);
 
 export default function Experience() {
   return (
@@ -18,12 +29,17 @@ export default function Experience() {
         </h2>
       </Reveal>
 
-      <div className="flex flex-col gap-5">
+      <div className="relative pl-[34px] flex flex-col gap-5">
+        <div
+          aria-hidden="true"
+          className="absolute left-[8px] top-0 bottom-0 w-[2px]"
+          style={{
+            background: 'linear-gradient(180deg, var(--accent), var(--accent2), transparent)',
+          }}
+        />
+
         {EXPERIENCE.entries.map((entry) => (
-          <Reveal
-            key={`${entry.title}-${entry.meta}`}
-            className="bg-card border border-line rounded-[20px] p-[30px] transition-colors hover:border-[rgba(139,124,255,0.5)]"
-          >
+          <Card key={`${entry.title}-${entry.meta}`} overflowVisible decorator={TIMELINE_DOT}>
             <h3 className="text-[20px] font-bold leading-snug mb-1">{entry.title}</h3>
             <p className="text-[14px] text-accent2 font-mono mb-4">{entry.meta}</p>
             <ul className="list-none m-0 p-0 space-y-2.5">
@@ -37,7 +53,7 @@ export default function Experience() {
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </Card>
         ))}
       </div>
     </Section>

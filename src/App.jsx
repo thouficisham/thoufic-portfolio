@@ -1,5 +1,7 @@
 import { useTheme } from './hooks/useTheme';
 import CubeBackground from './components/CubeBackground';
+import CursorGlow from './components/CursorGlow';
+import ScrollProgress from './components/ScrollProgress';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -14,7 +16,9 @@ export default function App() {
 
   return (
     <>
+      <ScrollProgress />
       <CubeBackground resolvedTheme={resolvedTheme} />
+      <CursorGlow />
       <Nav mode={mode} onToggleTheme={cycleMode} />
       <main className="relative z-[1]">
         <Hero />

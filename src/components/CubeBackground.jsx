@@ -162,7 +162,7 @@ function CubeGrid({ resolvedTheme, reducedMotion }) {
     const edges = edgesRef.current;
     if (!faces || !edges) return;
 
-    const t = state.clock.elapsedTime;
+    const t = state.clock.getElapsedTime();
 
     scrollRef.current += (targetScrollRef.current - scrollRef.current) * 0.06;
     pxRef.current += (targetPXRef.current - pxRef.current) * 0.08;

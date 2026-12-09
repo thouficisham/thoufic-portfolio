@@ -9,6 +9,8 @@
   --muted: #9aa0b4;
   --accent: #8b7cff;
   --accent2: #34d6ff;
+  --accent-rgb: 139, 124, 255;
+  --glow-alpha: 0.16;
   --card: rgba(12, 14, 26, 0.72);
   --line: rgba(255, 255, 255, 0.1);
   --nav: rgba(7, 7, 12, 0.55);
@@ -21,10 +23,36 @@
   --muted: #5b6070;
   --accent: #6a5cff;
   --accent2: #0a84c6;
+  --accent-rgb: 106, 92, 255;
+  --glow-alpha: 0.1;
   --card: rgba(255, 255, 255, 0.78);
   --line: rgba(0, 0, 0, 0.12);
   --nav: rgba(245, 246, 250, 0.75);
   color-scheme: light;
+}
+
+#hero {
+  --tone-rgb: 139, 124, 255;
+}
+
+#about {
+  --tone-rgb: 52, 214, 255;
+}
+
+#experience {
+  --tone-rgb: 106, 92, 255;
+}
+
+#skills {
+  --tone-rgb: 244, 114, 182;
+}
+
+#education {
+  --tone-rgb: 34, 211, 238;
+}
+
+#contact {
+  --tone-rgb: 167, 139, 250;
 }
 
 @layer base {
@@ -44,11 +72,55 @@
   }
 }
 
+.section-glow {
+  background: radial-gradient(
+    circle at 10% 35%,
+    rgba(var(--tone-rgb), var(--glow-alpha)),
+    transparent 55%
+  );
+}
+
+@keyframes grad-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
 .grad {
   background: linear-gradient(90deg, var(--accent), var(--accent2));
+  background-size: 200% 100%;
+  animation: grad-shimmer 8s linear infinite;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+.marquee-mask:hover .marquee-track {
+  animation-play-state: paused;
 }
 
 .reveal {
@@ -64,14 +136,30 @@
   transform: translateY(0);
 }
 
+@media (hover: none) {
+  .cursor-glow {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
   .reveal {
     opacity: 1;
     transform: none;
-    transition: none;
+  }
+
+  .cursor-glow {
+    display: none !important;
   }
 }

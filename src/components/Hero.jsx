@@ -1,8 +1,79 @@
+import { useEffect, useRef, useState } from 'react';
 import { HERO } from '../data/portfolio';
 import Reveal from './Reveal';
 import Section from './Section';
 
+const COUNT_DURATION_MS = 1100;
+
+function formatInitialStats(reduced) {
+  return HERO.stats.map((stat) => (reduced ? stat.target : 0));
+}
+
 export default function Hero() {
+  const statsRef = useRef(null);
+  const animatedRef = useRef(false);
+  const [counts, setCounts] = useState(() => {
+    const reduced =
+      typeof window !== 'undefined' &&
+      (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ||
+        typeof window.IntersectionObserver !== 'function');
+    return formatInitialStats(reduced);
+  });
+
+  useEffect(() => {
+    const el = statsRef.current;
+    if (!el || animatedRef.current) return undefined;
+
+    if (
+      typeof window === 'undefined' ||
+      typeof window.IntersectionObserver !== 'function' ||
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      animatedRef.current = true;
+      return undefined;
+    }
+
+    let frameId = 0;
+
+    const startAnimation = () => {
+      if (animatedRef.current) return;
+      animatedRef.current = true;
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const progress = Math.min(1, (now - startTime) / COUNT_DURATION_MS);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setCounts(HERO.stats.map((stat) => Math.round(stat.target * eased)));
+
+        if (progress < 1) {
+          frameId = requestAnimationFrame(step);
+        }
+      };
+
+      frameId = requestAnimationFrame(step);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+            startAnimation();
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.6 }
+    );
+
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      if (frameId) cancelAnimationFrame(frameId);
+    };
+  }, []);
+
   return (
     <Section id="hero" className="pt-[140px] max-[700px]:pt-[120px]">
       <Reveal>
@@ -28,7 +99,7 @@ export default function Hero() {
       <Reveal className="flex flex-wrap gap-4">
         <a
           href={HERO.primaryCta.href}
-          className="inline-flex items-center justify-center rounded-full px-[24px] py-[13px] font-semibold text-[15px] text-[#06060a] [background:linear-gradient(90deg,var(--accent),var(--accent2))] transition-transform duration-200 hover:-translate-y-[2px] no-underline"
+          className="inline-flex items-center justify-center rounded-full px-[24px] py-[13px] font-semibold text-[15px] text-[#06060a] [background:linear-gradient(90deg,var(--accent),var(--accent2))] transition-all duration-200 hover:-translate-y-[2px] hover:[box-shadow:0_10px_28px_rgba(139,124,255,0.35),0_4px_16px_rgba(52,214,255,0.25)] no-underline"
         >
           {HERO.primaryCta.label}
         </a>
@@ -40,10 +111,13 @@ export default function Hero() {
         </a>
       </Reveal>
 
-      <Reveal className="flex flex-wrap gap-x-12 gap-y-6 mt-14">
-        {HERO.stats.map((stat) => (
+      <Reveal ref={statsRef} className="flex flex-wrap gap-x-12 gap-y-6 mt-14">
+        {HERO.stats.map((stat, index) => (
           <div key={stat.label}>
-            <div className="text-[34px] font-extrabold leading-tight">{stat.value}</div>
+            <div className="text-[34px] font-extrabold leading-tight">
+              {counts[index]}
+              {stat.suffix}
+            </div>
             <div className="text-[14px] text-muted">{stat.label}</div>
           </div>
         ))}

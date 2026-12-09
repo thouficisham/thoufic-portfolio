@@ -16,9 +16,9 @@ export const HERO = {
   primaryCta: { label: 'Get in touch', href: '#contact' },
   secondaryCta: { label: 'View experience', href: '#experience' },
   stats: [
-    { value: '4+', label: 'Years building web apps' },
-    { value: '95%+', label: 'QA pass rate on first deployment' },
-    { value: '3', label: 'Live enterprise platforms' },
+    { value: '4+', target: 4, suffix: '+', label: 'Years building web apps' },
+    { value: '95%+', target: 95, suffix: '%+', label: 'QA pass rate on first deployment' },
+    { value: '3', target: 3, suffix: '', label: 'Live enterprise platforms' },
   ],
 };
 
@@ -81,6 +81,24 @@ export const SKILLS = {
   eyebrow: 'Skills',
   headingPrefix: 'Tools of the ',
   headingHighlight: 'trade',
+  marquee: [
+    'React.js',
+    'TypeScript',
+    'JavaScript ES6+',
+    'Redux',
+    'Redux Saga',
+    'React Hooks',
+    '.NET Core',
+    'ASP.NET Web API',
+    'C#',
+    'Node.js',
+    'REST APIs',
+    'SQL Server',
+    'PostgreSQL',
+    'Tailwind CSS',
+    'Azure DevOps',
+    'CI/CD',
+  ],
   groups: [
     {
       title: 'Frontend',

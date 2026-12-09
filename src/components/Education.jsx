@@ -1,4 +1,5 @@
 import { EDUCATION } from '../data/portfolio';
+import Card from './Card';
 import Reveal from './Reveal';
 import Section from './Section';
 
@@ -20,10 +21,7 @@ export default function Education() {
 
       <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-[20px]">
         {EDUCATION.cards.map((card) => (
-          <Reveal
-            key={card.title}
-            className="bg-card border border-line rounded-[20px] p-[30px] transition-colors hover:border-[rgba(139,124,255,0.5)]"
-          >
+          <Card key={card.title}>
             <h3 className="text-[20px] font-bold leading-snug mb-3">{card.title}</h3>
             {card.subtitle ? (
               <p className="text-[15px] text-muted">{card.subtitle}</p>
@@ -40,7 +38,7 @@ export default function Education() {
                 ))}
               </ul>
             )}
-          </Reveal>
+          </Card>
         ))}
       </div>
     </Section>
