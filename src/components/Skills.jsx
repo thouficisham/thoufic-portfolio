@@ -4,7 +4,7 @@ import Reveal from './Reveal';
 import Section from './Section';
 
 const CHIP_CLASS =
-  'chip text-[13px] px-[12px] py-[6px] rounded-full border border-line bg-card text-fg transition-all duration-200 hover:-translate-y-[2px] hover:border-accent2 hover:[box-shadow:0_0_16px_rgba(52,214,255,0.25)] whitespace-nowrap';
+  'chip text-[13px] max-[700px]:text-[12px] px-[12px] py-[6px] max-[700px]:px-[10px] max-[700px]:py-[5px] rounded-full border border-line bg-card text-fg transition-all duration-200 hover:-translate-y-[2px] hover:border-accent2 hover:[box-shadow:0_0_16px_rgba(52,214,255,0.25)] whitespace-nowrap';
 
 export default function Skills() {
   return (

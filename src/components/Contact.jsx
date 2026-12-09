@@ -24,7 +24,7 @@ export default function Contact() {
             <a
               href={link.href}
               {...(link.external ? { target: '_blank', rel: 'noopener' } : {})}
-              className="inline-block text-[clamp(18px,2.5vw,28px)] font-semibold text-fg hover:text-accent2 transition-colors no-underline break-all"
+              className="inline-block text-[clamp(15px,2.5vw,28px)] font-semibold text-fg hover:text-accent2 transition-colors no-underline [overflow-wrap:anywhere]"
             >
               {link.label}
             </a>
