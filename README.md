@@ -2,6 +2,8 @@
 
 Personal portfolio for Mohammed Thoufic Isham A S, a Full Stack Developer from Chennai specialising in React, TypeScript, and .NET Core. Built with React, Vite, Tailwind CSS, and React Three Fiber featuring an interactive 3D floating cube grid background and System/Light/Dark theme support.
 
+**Live Site:** [https://thouficisham.github.io/thoufic-portfolio/](https://thouficisham.github.io/thoufic-portfolio/)
+
 ## Local Development
 
 Install dependencies:
