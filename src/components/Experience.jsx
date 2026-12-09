@@ -1,0 +1,45 @@
+import { EXPERIENCE } from '../data/portfolio';
+import Reveal from './Reveal';
+import Section from './Section';
+
+export default function Experience() {
+  return (
+    <Section id="experience">
+      <Reveal>
+        <p className="font-mono text-accent2 text-[13px] tracking-[2px] uppercase mb-3">
+          {EXPERIENCE.eyebrow}
+        </p>
+      </Reveal>
+
+      <Reveal>
+        <h2 className="text-[clamp(30px,4.5vw,52px)] font-bold tracking-[-0.5px] leading-[1.15] mb-[28px]">
+          {EXPERIENCE.headingPrefix}
+          <span className="grad">{EXPERIENCE.headingHighlight}</span>
+        </h2>
+      </Reveal>
+
+      <div className="flex flex-col gap-5">
+        {EXPERIENCE.entries.map((entry) => (
+          <Reveal
+            key={`${entry.title}-${entry.meta}`}
+            className="bg-card border border-line rounded-[20px] p-[30px] transition-colors hover:border-[rgba(139,124,255,0.5)]"
+          >
+            <h3 className="text-[20px] font-bold leading-snug mb-1">{entry.title}</h3>
+            <p className="text-[14px] text-accent2 font-mono mb-4">{entry.meta}</p>
+            <ul className="list-none m-0 p-0 space-y-2.5">
+              {entry.bullets.map((bullet) => (
+                <li key={bullet} className="relative pl-5 text-[15px] text-muted">
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 top-[0.75em] w-[8px] h-[2px] bg-accent"
+                  />
+                  {bullet}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
