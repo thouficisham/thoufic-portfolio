@@ -4,7 +4,7 @@ import ThemeToggle from './ThemeToggle';
 
 const SECTION_IDS = ['hero', 'about', 'experience', 'skills', 'education', 'contact'];
 
-export default function Nav({ mode, onToggleTheme }) {
+export default function Nav({ mode, onToggleTheme, soundEnabled, onToggleSound }) {
   const [activeId, setActiveId] = useState('');
 
   useEffect(() => {
@@ -64,6 +64,14 @@ export default function Nav({ mode, onToggleTheme }) {
             );
           })}
           <ThemeToggle mode={mode} onToggle={onToggleTheme} />
+          <button
+            type="button"
+            onClick={onToggleSound}
+            aria-label="Toggle sound effects"
+            className="ml-[22px] max-[700px]:ml-[12px] rounded-full bg-card border border-line px-[14px] py-[6px] text-[13px] text-fg transition-colors hover:border-[rgba(139,124,255,0.5)] cursor-pointer whitespace-nowrap"
+          >
+            {soundEnabled ? 'Sound: On' : 'Sound: Off'}
+          </button>
         </div>
       </nav>
     </header>

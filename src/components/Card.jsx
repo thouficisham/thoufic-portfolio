@@ -20,7 +20,7 @@ export default function Card({
   return (
     <Reveal
       onPointerMove={handlePointerMove}
-      className={`group relative ${overflowVisible ? 'overflow-visible' : 'overflow-hidden'} bg-card border border-line rounded-[20px] p-[30px] transition-colors hover:border-[rgba(139,124,255,0.5)] ${className}`.trim()}
+      className={`card group relative ${overflowVisible ? 'overflow-visible' : 'overflow-hidden'} bg-card border border-line rounded-[20px] p-[30px] transition-colors hover:border-[rgba(139,124,255,0.5)] ${className}`.trim()}
     >
       <span
         aria-hidden="true"

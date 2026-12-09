@@ -99,13 +99,13 @@ export default function Hero() {
       <Reveal className="flex flex-wrap gap-4">
         <a
           href={HERO.primaryCta.href}
-          className="inline-flex items-center justify-center rounded-full px-[24px] py-[13px] font-semibold text-[15px] text-[#06060a] [background:linear-gradient(90deg,var(--accent),var(--accent2))] transition-all duration-200 hover:-translate-y-[2px] hover:[box-shadow:0_10px_28px_rgba(139,124,255,0.35),0_4px_16px_rgba(52,214,255,0.25)] no-underline"
+          className="btn inline-flex items-center justify-center rounded-full px-[24px] py-[13px] font-semibold text-[15px] text-[#06060a] [background:linear-gradient(90deg,var(--accent),var(--accent2))] transition-all duration-200 hover:-translate-y-[2px] hover:[box-shadow:0_10px_28px_rgba(139,124,255,0.35),0_4px_16px_rgba(52,214,255,0.25)] no-underline"
         >
           {HERO.primaryCta.label}
         </a>
         <a
           href={HERO.secondaryCta.href}
-          className="inline-flex items-center justify-center rounded-full px-[24px] py-[13px] font-semibold text-[15px] text-fg border border-line bg-transparent transition-all duration-200 hover:border-[rgba(139,124,255,0.5)] hover:-translate-y-[2px] no-underline"
+          className="btn inline-flex items-center justify-center rounded-full px-[24px] py-[13px] font-semibold text-[15px] text-fg border border-line bg-transparent transition-all duration-200 hover:border-[rgba(139,124,255,0.5)] hover:-translate-y-[2px] no-underline"
         >
           {HERO.secondaryCta.label}
         </a>
