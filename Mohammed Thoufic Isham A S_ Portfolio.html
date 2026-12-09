@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohammed Thoufic Isham A S | Full Stack Developer</title>
+<meta name="claude:search" content="Portfolio of Mohammed Thoufic Isham A S, a full stack developer from Chennai specialising in React, TypeScript and .NET Core, with an animated 3D cube grid background. Shows experience in logistics, railway and ERP platforms.">
+<style>
+:root{
+  --bg:#07070c;--fg:#eef0f6;--muted:#9aa0b4;
+  --accent:#8b7cff;--accent2:#34d6ff;
+  --card:rgba(12,14,26,.72);--line:rgba(255,255,255,.1);
+  --nav:rgba(7,7,12,.55);color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f5f6fa;--fg:#111218;--muted:#5b6070;
+  --accent:#6a5cff;--accent2:#0a84c6;
+  --card:rgba(255,255,255,.78);--line:rgba(0,0,0,.12);
+  --nav:rgba(245,246,250,.75);color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65;overflow-x:hidden}
+#bg-fade{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,var(--bg) 100%)}
+#bg{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block}
+main,footer{position:relative;z-index:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;
+  padding:calc(16px + env(safe-area-inset-top,0px)) 8vw 16px;background:var(--nav);border-bottom:1px solid var(--line)}
+nav .logo{font-weight:700;letter-spacing:.5px}
+nav .links{display:flex;align-items:center;flex-wrap:wrap}
+nav .links a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:14px;transition:color .2s}
+nav .links a:hover{color:var(--fg)}
+.theme-btn{margin-left:22px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+section{min-height:90vh;padding:120px 8vw;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent2);font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(40px,7vw,88px);line-height:1.02;font-weight:800;letter-spacing:-1px}
+h2{font-size:clamp(30px,4.5vw,52px);font-weight:700;letter-spacing:-.5px;margin-bottom:28px}
+.lead{color:var(--muted);font-size:clamp(16px,1.6vw,20px);max-width:640px;margin-top:22px}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--fg);transition:transform .2s}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));border-color:transparent;color:#06060a}
+.btn:hover{transform:translateY(-2px)}
+.stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:56px}
+.stat strong{display:block;font-size:34px;font-weight:800}
+.stat span{color:var(--muted);font-size:14px}
+/* Reveal animation (pure CSS + IntersectionObserver, no library needed) */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.show{opacity:1;transform:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;transition:border-color .3s,background .3s}
+.card:hover{border-color:rgba(139,124,255,.5)}
+.job{margin-bottom:22px}
+.job h3{font-size:20px;font-weight:700}
+.job .meta{color:var(--accent2);font-size:14px;margin:4px 0 14px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.job ul{list-style:none;color:var(--muted);font-size:15px}
+.job li{position:relative;padding-left:20px;margin-bottom:8px}
+.job li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:2px;background:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.grid h4{font-size:15px;color:var(--accent2);margin-bottom:12px;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--fg);background:var(--card)}
+.edu p{color:var(--muted);margin-bottom:10px}
+.edu strong{color:var(--fg)}
+.contact-links a{display:block;color:var(--fg);text-decoration:none;font-size:clamp(18px,2.6vw,30px);font-weight:600;margin-bottom:14px;transition:color .2s}
+.contact-links a:hover{color:var(--accent2)}
+footer{padding:40px 8vw;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:700px){nav .links a{margin-left:12px;font-size:13px}.theme-btn{margin-left:12px}section{padding:100px 6vw}}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="bg-fade"></div>
+
+<nav>
+  <div class="logo grad">MTI</div>
+  <div class="links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+    <button id="themeBtn" class="theme-btn" aria-label="Change theme">Theme: System</button>
+  </div>
+</nav>
+
+<main>
+  <section id="hero">
+    <div class="eyebrow reveal">Full Stack Developer · Chennai</div>
+    <h1 class="reveal">Mohammed Thoufic<br><span class="grad">Isham A S</span></h1>
+    <p class="lead reveal">I build enterprise web applications for logistics, railway and ERP clients, from requirements and REST APIs to production releases and support.</p>
+    <div class="btns reveal">
+      <a class="btn primary" href="#contact">Get in touch</a>
+      <a class="btn" href="#experience">View experience</a>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><strong>4+</strong><span>Years building web apps</span></div>
+      <div class="stat"><strong>95%+</strong><span>QA pass rate on first deployment</span></div>
+      <div class="stat"><strong>3</strong><span>Live enterprise platforms</span></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="eyebrow reveal">About</div>
+    <h2 class="reveal">Frontend lead with <span class="grad">backend depth</span></h2>
+    <div class="card reveal">
+      <p class="lead" style="margin-top:0;max-width:none">Strong UI developer in React.js, TypeScript, JavaScript (ES6+) and Redux, with solid backend experience in .NET Core, ASP.NET Web API, C# and Node.js. I design REST APIs, work with SQL Server and PostgreSQL, and have owned a live production platform end to end.</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="eyebrow reveal">Experience</div>
+    <h2 class="reveal">Where I've <span class="grad">shipped</span></h2>
+
+    <div class="card job reveal">
+      <h3>Software Engineer · Full Stack Developer (Frontend Lead)</h3>
+      <div class="meta">Ideassion Technology Solutions · Feb 2026 – Present · SRD Logistics Platform</div>
+      <ul>
+        <li>Own end-to-end delivery of a live logistics and shipment tracking platform, from architecture to production releases.</li>
+        <li>Build the React.js and TypeScript frontend on a reusable component library, with real-time REST API integration, error boundaries, retry logic and loading states.</li>
+        <li>Develop REST endpoints and SQL database integration for shipment workflows, with incremental releases and no unplanned downtime.</li>
+      </ul>
+    </div>
+
+    <div class="card job reveal">
+      <h3>Backend Developer</h3>
+      <div class="meta">Ideassion Technology Solutions · Nov 2025 – Jan 2026 · Buckman Platform</div>
+      <ul>
+        <li>Maintained and extended C# / .NET Web API endpoints and business logic on a live enterprise platform.</li>
+        <li>Diagnosed production defects across API and database layers and wrote optimised SQL for operational reporting modules.</li>
+      </ul>
+    </div>
+
+    <div class="card job reveal">
+      <h3>Software Engineer</h3>
+      <div class="meta">Triton Tech Labs · May – Oct 2025 · Saudi Arabian Railways</div>
+      <ul>
+        <li>Built real-time railway monitoring dashboards in React with REST API polling, state synchronisation and Recharts KPI visualisations.</li>
+      </ul>
+    </div>
+
+    <div class="card job reveal">
+      <h3>Software Engineer</h3>
+      <div class="meta">Ideassion Technology Solutions · Oct 2022 – Apr 2025 · Nippon Group (Blaze, PDA, Wolfpack)</div>
+      <ul>
+        <li>Delivered React, TypeScript and Redux modules, including reusable components, large-dataset reporting grids with filtering, sorting and pagination.</li>
+        <li>Delivered complex frontend features within strict 2-week sprints, with a 95%+ QA pass rate on first deployment.</li>
+      </ul>
+    </div>
+
+    <div class="card job reveal">
+      <h3>Frontend Developer Intern</h3>
+      <div class="meta">Ideassion Technology Solutions · Jun – Sep 2022 · GRC ERP, Valam</div>
+      <ul>
+        <li>Built React.js UI modules and REST API integrations for live ERP codebases in an Agile/Scrum team.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="eyebrow reveal">Skills</div>
+    <h2 class="reveal">Tools of the <span class="grad">trade</span></h2>
+    <div class="grid">
+      <div class="card reveal">
+        <h4>Frontend</h4>
+        <div class="chips">
+          <span class="chip">React.js</span><span class="chip">TypeScript</span><span class="chip">JavaScript ES6+</span>
+          <span class="chip">Redux</span><span class="chip">Redux Saga</span><span class="chip">React Hooks</span>
+          <span class="chip">Context API</span><span class="chip">HTML5</span><span class="chip">CSS3</span>
+          <span class="chip">Tailwind CSS</span><span class="chip">Vite</span>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h4>Backend</h4>
+        <div class="chips">
+          <span class="chip">.NET Core</span><span class="chip">ASP.NET Web API</span><span class="chip">C#</span>
+          <span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">REST APIs</span>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h4>Database</h4>
+        <div class="chips">
+          <span class="chip">SQL Server</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span>
+          <span class="chip">Query Optimisation</span>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h4>Tools & Process</h4>
+        <div class="chips">
+          <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Azure DevOps</span>
+          <span class="chip">CI/CD</span><span class="chip">Postman</span><span class="chip">Agile / Scrum</span>
+          <span class="chip">Code Reviews</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="eyebrow reveal">Education & Certifications</div>
+    <h2 class="reveal">Learning, <span class="grad">continuously</span></h2>
+    <div class="grid edu">
+      <div class="card reveal">
+        <p><strong>Master of Computer Applications (MCA)</strong></p>
+        <p>MEASI Institute of Information Technology, Chennai · 2020 – 2022</p>
+      </div>
+      <div class="card reveal">
+        <p><strong>B.Sc. Computer Science</strong></p>
+        <p>The New College, Chennai · 2017 – 2020</p>
+      </div>
+      <div class="card reveal">
+        <p><strong>Certifications</strong></p>
+        <p>C# Certification (FreeCodeCamp)</p>
+        <p>Critical Thinking in the AI Era (HP LIFE)</p>
+        <p>Information Security Assessment (Ideassion)</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="eyebrow reveal">Contact</div>
+    <h2 class="reveal">Let's build something <span class="grad">solid</span></h2>
+    <div class="contact-links reveal">
+      <a href="mailto:mohammedthouficishamas@gmail.com">mohammedthouficishamas@gmail.com</a>
+      <a href="tel:+917904909219">+91 79049 09219</a>
+      <a href="https://www.linkedin.com/in/mohammed-thoufic-isham-a-s-399533205/" target="_blank" rel="noopener">linkedin.com/in/mohammed-thoufic-isham-a-s-399533205</a>
+    </div>
+  </section>
+</main>
+
+<footer>© Mohammed Thoufic Isham A S · Built with pure JavaScript and Canvas</footer>
+
+<script>
+// ---------- 3D Floating Cube Grid: optimized 2D canvas, batched drawing ----------
+const bg = document.getElementById('bg');
+const ctx = bg.getContext('2d', { alpha: false });
+let W = 0, H = 0;
+
+function resize() {
+  W = window.innerWidth;
+  H = window.innerHeight;
+  // 1x resolution is plenty for a soft background and is much cheaper to fill
+  bg.width = W;
+  bg.height = H;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const GRID = 16, SPACING = 1.15, HALF = 0.16, N = GRID * GRID;
+const CAM_H = 6, CAM_D = 12;
+const PITCH = Math.atan2(CAM_H, CAM_D);
+const CA = Math.cos(PITCH), SA = Math.sin(PITCH);
+
+// Precomputed cube centres (no allocations per frame)
+const CX = new Float32Array(N), CZ = new Float32Array(N);
+const offset = ((GRID - 1) * SPACING) / 2;
+for (let i = 0, n = 0; i < GRID; i++) {
+  for (let j = 0; j < GRID; j++, n++) {
+    CX[n] = i * SPACING - offset;
+    CZ[n] = j * SPACING - offset;
+  }
+}
+
+// Cube corner signs, and edge/top-face index lists
+const CS = new Float32Array(24);
+for (let k = 0; k < 8; k++) {
+  CS[k * 3]     = (k & 4) ? 1 : -1;
+  CS[k * 3 + 1] = (k & 2) ? 1 : -1;
+  CS[k * 3 + 2] = (k & 1) ? 1 : -1;
+}
+const EDGE_A = [], EDGE_B = [];
+for (let a = 0; a < 8; a++) for (const bit of [1, 2, 4]) {
+  const b = a ^ bit;
+  if (a < b) { EDGE_A.push(a); EDGE_B.push(b); }
+}
+const TOP = [2, 3, 7, 6];
+
+// Projected screen coordinates for all cubes: 8 corners x (x,y) per cube
+const P = new Float32Array(N * 16);
+
+// Target values and smoothed values (lerp = buttery motion, no jumps)
+let tgtScroll = 0, scroll = 0;
+let tgtPX = 0, tgtPZ = 0, px = 0, pz = 0;
+
+window.addEventListener('mousemove', e => {
+  tgtPX = ((e.clientX / W) * 2 - 1) * 10;
+  tgtPZ = -((e.clientY / H) * 2 - 1) * 6;
+}, { passive: true });
+window.addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  tgtScroll = max > 0 ? window.scrollY / max : 0;
+}, { passive: true });
+
+function palette() {
+  const dark = document.documentElement.dataset.theme !== 'light';
+  return dark
+    ? { bg: '#07070c', face: 'rgba(20,36,86,0.22)', edge: 'rgba(56,189,248,0.2)' }
+    : { bg: '#f5f6fa', face: 'rgba(200,210,240,0.35)', edge: 'rgba(79,70,229,0.18)' };
+}
+
+function proj(idx, x, y, z, F) {
+  const vy = y - CAM_H, vz = z - CAM_D;
+  const Y = vy * CA - vz * SA;
+  const D = -vy * SA - vz * CA;
+  const k = F / D;
+  P[idx] = W / 2 + x * k;
+  P[idx + 1] = H / 2 - Y * k;
+}
+
+function frame(ms) {
+  const t = ms * 0.001; // convert milliseconds to seconds
+  // Smooth easing toward the latest scroll and cursor values
+  scroll += (tgtScroll - scroll) * 0.06;
+  px += (tgtPX - px) * 0.08;
+  pz += (tgtPZ - pz) * 0.08;
+
+  const pal = palette();
+  ctx.fillStyle = pal.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const rot = scroll * 0.6 + t * 0.02;
+  const cr = Math.cos(rot), sr = Math.sin(rot);
+  const F = Math.min(W, H) * 0.9;
+
+  for (let i = 0; i < N; i++) {
+    const x0 = CX[i], z0 = CZ[i];
+    const wave = Math.sin(x0 * 0.5 + t * 0.4) * 0.45 + Math.cos(z0 * 0.5 + t * 0.3) * 0.45;
+    const dist = Math.hypot(x0 - px, z0 - pz);
+    const ripple = Math.exp(-dist * dist * 0.08) * Math.sin(t * 1.2 - dist * 1.0) * 0.5;
+
+    const cy = wave + ripple - scroll * 1.5;
+    const cx = x0 * cr - z0 * sr;
+    const cz = x0 * sr + z0 * cr;
+    const h = HALF * (1 + ripple * 0.3);
+
+    const o = i * 16;
+    for (let k = 0; k < 8; k++) {
+      proj(o + k * 2, cx + CS[k * 3] * h, cy + CS[k * 3 + 1] * h, cz + CS[k * 3 + 2] * h, F);
+    }
+  }
+
+  // Pass 1: all top faces in one filled path
+  ctx.beginPath();
+  for (let i = 0; i < N; i++) {
+    const o = i * 16;
+    ctx.moveTo(P[o + TOP[0] * 2], P[o + TOP[0] * 2 + 1]);
+    for (let q = 1; q < 4; q++) ctx.lineTo(P[o + TOP[q] * 2], P[o + TOP[q] * 2 + 1]);
+    ctx.closePath();
+  }
+  ctx.fillStyle = pal.face;
+  ctx.fill();
+
+  // Pass 2: all edges in one stroke
+  ctx.beginPath();
+  for (let i = 0; i < N; i++) {
+    const o = i * 16;
+    for (let e = 0; e < EDGE_A.length; e++) {
+      const a = o + EDGE_A[e] * 2, b = o + EDGE_B[e] * 2;
+      ctx.moveTo(P[a], P[a + 1]);
+      ctx.lineTo(P[b], P[b + 1]);
+    }
+  }
+  ctx.strokeStyle = pal.edge;
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ---------- Scroll reveals (IntersectionObserver) ----------
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('show');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// ---------- Theme: System / Light / Dark ----------
+const themeBtn = document.getElementById('themeBtn');
+const themeModes = ['system', 'light', 'dark'];
+let themeMode = 'system';
+try { themeMode = localStorage.getItem('theme') || 'system'; } catch (e) {}
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+function applyTheme() {
+  const isDark = themeMode === 'dark' || (themeMode === 'system' && systemDark.matches);
+  document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+  themeBtn.textContent = 'Theme: ' + themeMode.charAt(0).toUpperCase() + themeMode.slice(1);
+}
+
+themeBtn.addEventListener('click', () => {
+  themeMode = themeModes[(themeModes.indexOf(themeMode) + 1) % themeModes.length];
+  try { localStorage.setItem('theme', themeMode); } catch (e) {}
+  applyTheme();
+});
+systemDark.addEventListener('change', applyTheme);
+applyTheme();
+</script>
+</body>
+</html>
